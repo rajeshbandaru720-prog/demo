@@ -10,7 +10,7 @@ import io.cucumber.testng.CucumberOptions;
 
 
 @CucumberOptions(
-        features = "src/test/resources/featureFiles/",
+        features = "src/test/resources/featureFiles/End2End_JobSeeker.feature",
         	glue = {"com.epsoft.trustme.stepDefinition", "com.epsoft.trustme.hooks"},
         plugin = {
                 "pretty",

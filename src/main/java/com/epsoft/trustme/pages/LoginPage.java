@@ -8,7 +8,6 @@ import com.microsoft.playwright.options.AriaRole;
 
 public class LoginPage extends BasePage {
 
-    public static Map<String, String> row = ExcelDataProvider.getLoginData().get(0);
 
     private final String username    = "Email ID";
     private final String password    = "Password";
@@ -19,10 +18,12 @@ public class LoginPage extends BasePage {
     }
 
     public void enterUsername() {
+    	 Map<String, String> row = ExcelDataProvider.getLoginData().get(0);
         type(username, row.get(ExcelDataProvider.COL_USERNAME));
     }
 
     public void enterPassword() {
+    	 Map<String, String> row = ExcelDataProvider.getLoginData().get(0);
         type(password, row.get(ExcelDataProvider.COL_PASSWORD));
     }
 

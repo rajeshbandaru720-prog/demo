@@ -49,9 +49,9 @@ public class PlaywrightFactory {
         }
 
         // Get actual screen resolution for maximized window
-//        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-//        int width  = (int) screenSize.getWidth();
-//        int height = (int) screenSize.getHeight();
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+       // int width  = (int) screenSize.getWidth();
+       // int height = (int) screenSize.getHeight();
 
         tlPlaywright.set(Playwright.create());
 
@@ -80,8 +80,14 @@ public class PlaywrightFactory {
                 throw new RuntimeException("Invalid browser name: " + browserName);
         }
 
-       Browser.NewContextOptions contextOptions =  new Browser.NewContextOptions()
-               .setViewportSize(null);
+//        Browser.NewContextOptions contextOptions = new Browser.NewContextOptions()
+//                .setViewportSize(width, height);
+        
+
+        // Important for full maximize
+        Browser.NewContextOptions contextOptions =
+                new Browser.NewContextOptions()
+                        .setViewportSize(null);
 
         tlContext.set(tlBrowser.get().newContext(contextOptions));
         tlPage.set(tlContext.get().newPage());
@@ -93,6 +99,10 @@ public class PlaywrightFactory {
 
     public static Page getPage() {
         return tlPage.get();
+    }
+    
+    public static BrowserContext getContext() {
+        return tlContext.get();
     }
 
     public static void tearDown() {

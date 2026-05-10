@@ -70,11 +70,7 @@ public class JobSteps {
 		jobPage.view_Job_Details();
 
 	}	
-	@And("user apply the job")
-	public void apply_Job() {
-		jobPage.apply_Job();
 
-	}
 
 }
 

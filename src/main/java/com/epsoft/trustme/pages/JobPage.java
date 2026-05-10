@@ -33,11 +33,7 @@ public class JobPage extends BasePage {
 	private final String Share="//img[@alt='Share']";
 	private final String Share_job_copy="//button[@title='Copy link']//*[name()='svg']";
 	private final String Copy_Job_sucess_message ="Link copied to clipboard!";
-	private final String Job_Apply_Button="Apply Now";
-	private final String EmploymentVerificationRequired_title_popup="Employment Verification Required";
-	private final String ViewSimilarJobsButton="View Similar Jobs";
-	private final String JobDescription_on_Card ="//span[contains(text(),'Manage deployments and infrastructure automation. ')]";
-	public  Page childPage;
+	public static Page childPage;
 
 
 
@@ -53,7 +49,7 @@ public class JobPage extends BasePage {
 		skillsText.scrollIntoViewIfNeeded();
 		skillsText.click();
 
-		page.waitForLoadState(LoadState.NETWORKIDLE);
+		page.waitForTimeout(2000);
 	}
 
 	public void Scoll(String locator) {
@@ -61,7 +57,7 @@ public class JobPage extends BasePage {
 
 		element.scrollIntoViewIfNeeded();
 
-		page.waitForLoadState(LoadState.NETWORKIDLE);
+		page.waitForTimeout(2000);
 	}
 
 
@@ -144,220 +140,154 @@ public class JobPage extends BasePage {
 		}
 
 	}
-
+	
 	//Sort_by_Relevant
 	public void Sort_by_Relevant() {
 
-		Locator dropdown = page.locator(Sort_DefultSelceted);
+	    Locator dropdown = page.locator(Sort_DefultSelceted);
 
-		dropdown.scrollIntoViewIfNeeded();
-		dropdown.click();
+	    dropdown.scrollIntoViewIfNeeded();
+	    dropdown.click();
 
-		Locator relevantOption =
-				page.getByText("Relevant", new Page.GetByTextOptions().setExact(true)).first();
+	    Locator relevantOption =
+	    		page.getByText("Relevant", new Page.GetByTextOptions().setExact(true)).first();
 
-		relevantOption.waitFor(
-				new Locator.WaitForOptions().setTimeout(10000));
+	    relevantOption.waitFor(
+	            new Locator.WaitForOptions().setTimeout(10000));
 
-		relevantOption.click();
+	    relevantOption.click();
 
-		page.waitForLoadState(LoadState.NETWORKIDLE);
+	    page.waitForTimeout(3000);
 	}
 	//Sort_by_Recent
 	public void Sort_by_Recent() {
 
-		Locator dropdown = page.locator(Sort_DefultSelceted);
+	    Locator dropdown = page.locator(Sort_DefultSelceted);
 
-		dropdown.waitFor();
-		dropdown.scrollIntoViewIfNeeded();
-		dropdown.click();
+	    dropdown.scrollIntoViewIfNeeded();
+	    dropdown.click();
 
-		Locator recentOption =
-				page.getByText("Most Recent",
-						new Page.GetByTextOptions().setExact(true));
+	    Locator recentOption =
+	    		page.getByText("Recommended", new Page.GetByTextOptions().setExact(true)).first();
 
-		recentOption.waitFor();
-		recentOption.click();
+	    recentOption.waitFor(
+	            new Locator.WaitForOptions().setTimeout(10000));
 
-		page.waitForLoadState(LoadState.NETWORKIDLE);
+	    recentOption.click();
+
+	    page.waitForTimeout(3000);
 	}
-	//Sort_by_Recommended
+	//Sort_by_Recent
 	public void Sort_by_Recommended() {
 
-		Locator dropdown = page.locator(Sort_DefultSelceted);
+	    Locator dropdown = page.locator(Sort_DefultSelceted);
 
-		dropdown.waitFor();
-		dropdown.scrollIntoViewIfNeeded();
-		dropdown.click();
+	    dropdown.scrollIntoViewIfNeeded();
+	    dropdown.click();
 
-		Locator recommendedOption =
-				page.getByText("Recommended",
-						new Page.GetByTextOptions().setExact(true));
+	    page.waitForTimeout(2000);
 
-		recommendedOption.waitFor();
-		recommendedOption.click();
+	    Locator recommendedOption =
+	    		page.getByText("Most Recent", new Page.GetByTextOptions().setExact(true)).first();
 
-		page.waitForLoadState(LoadState.NETWORKIDLE);
+	    recommendedOption.waitFor(
+	            new Locator.WaitForOptions().setTimeout(10000));
 
+	    recommendedOption.scrollIntoViewIfNeeded();
 
+	    recommendedOption.click(
+	            new Locator.ClickOptions().setForce(true));
+
+	   
 	}
-
+	
 	// View Job Details
 	public void view_Job_Details() {
 
-		// Wait for page load
-		page.waitForLoadState(LoadState.DOMCONTENTLOADED);
+	    // Wait for page load
+	    page.waitForLoadState(LoadState.DOMCONTENTLOADED);
 
-		click_By_getText(Search);
-		type(SerachTextfield, "DevOps Engineer");
-		clickButtonByRole(SearchButton);
+	    // Job locator
+	    Locator job = page.locator("//h4[contains(text(),'" + JobName + "')]")
+	            .first();
 
-		Scoll_click(JobDescription_on_Card);
+	    // Wait until visible
+	    job.waitFor(new Locator.WaitForOptions().setTimeout(30000));
 
-		//	    // Job locator
-		Locator job = page.locator(JobDescription_on_Card)
-				.first();
+	    // Scroll to element
+	    job.scrollIntoViewIfNeeded();
 
-		// Wait until visible
-		job.waitFor(new Locator.WaitForOptions().setTimeout(30000));
+	    // Open child window
+	    childPage = page.waitForPopup(() -> {
+	        job.click();
+	    });
 
-		// Scroll to element
-		job.scrollIntoViewIfNeeded();
+	    // Wait for child page load
+	    childPage.waitForLoadState();
 
-		// Open child window
-		childPage = page.waitForPopup(() -> {
-			job.click();
-		});
-
-		// Wait for child page load
-		childPage.waitForLoadState();
 	}
 
 
 	// Save Job
 	public void save_job() {
 
-		childPage.waitForLoadState();
+	    childPage.waitForLoadState();
 
-		Locator saveButton = childPage.locator(SaveJob);
+	    Locator saveButton = childPage.locator(SaveJob);
 
-		saveButton.waitFor(
-				new Locator.WaitForOptions().setTimeout(10000));
+	    saveButton.waitFor(
+	            new Locator.WaitForOptions().setTimeout(10000));
 
-		saveButton.scrollIntoViewIfNeeded();
+	    saveButton.scrollIntoViewIfNeeded();
 
-		saveButton.click();
+	    saveButton.click();
 
-		System.out.println("Job Saved Successfully");
+	    System.out.println("Job Saved Successfully");
 	}
 
 
 	// Share Job
 	public void share_job() {
 
-		childPage.waitForLoadState();
+	    childPage.waitForLoadState();
 
-		Locator shareButton = childPage.locator(Share);
+	    Locator shareButton = childPage.locator(Share);
 
-		// Wait for share button
-		shareButton.waitFor(
-				new Locator.WaitForOptions().setTimeout(15000));
+	    // Wait for share button
+	    shareButton.waitFor(
+	            new Locator.WaitForOptions().setTimeout(15000));
 
-		// Scroll and click
-		shareButton.scrollIntoViewIfNeeded();
+	    // Scroll and click
+	    shareButton.scrollIntoViewIfNeeded();
 
-		shareButton.click();
+	    shareButton.click();
 
-		// Copy link button
-		Locator copyButton = childPage.locator(Share_job_copy);
+	    // Copy link button
+	    Locator copyButton = childPage.locator(Share_job_copy);
 
-		copyButton.waitFor(
-				new Locator.WaitForOptions().setTimeout(10000));
+	    copyButton.waitFor(
+	            new Locator.WaitForOptions().setTimeout(10000));
 
-		copyButton.click();
+	    copyButton.click();
 
-		// Validate success message
-		childPage.getByText(
-				Copy_Job_sucess_message,
-				new Page.GetByTextOptions().setExact(true)
-				).waitFor();
+	    // Validate success message
+	    childPage.getByText(
+	            Copy_Job_sucess_message,
+	            new Page.GetByTextOptions().setExact(true)
+	    ).waitFor();
 
-		// Wait for visibility
-		childPage.waitForTimeout(3000);
+	    System.out.println("Job Link Copied Successfully");
 
-		//	    // Close child window
-		//	    childPage.close();
-		//
-		//	    // Switch back to parent page
-		//	    page.bringToFront();
+	    // Wait for visibility
+	    childPage.waitForTimeout(3000);
 
+//	    // Close child window
+//	    childPage.close();
+//
+//	    // Switch back to parent page
+//	    page.bringToFront();
 
+	    System.out.println("Returned to Parent Window");
 	}
-
-	public void apply_Job() {
-
-	    childPage.waitForLoadState(LoadState.NETWORKIDLE);
-
-	    Locator applyButton =
-	            childPage.getByRole(
-	                    AriaRole.BUTTON,
-	                    new Page.GetByRoleOptions()
-	                    .setName(Job_Apply_Button))
-	                    .first();
-
-	    applyButton.waitFor(
-	            new Locator.WaitForOptions()
-	            .setTimeout(20000));
-
-	    applyButton.scrollIntoViewIfNeeded();
-
-	    applyButton.click();
-
-	    childPage.waitForLoadState(LoadState.NETWORKIDLE);
-
-	    Locator verificationPopup =
-	            childPage.getByText(
-	                    EmploymentVerificationRequired_title_popup,
-	                    new Page.GetByTextOptions().setExact(true));
-
-	    if (verificationPopup.count() > 0 &&
-	            verificationPopup.isVisible()) {
-
-	        childPage.getByText(
-	                "Cancel",
-	                new Page.GetByTextOptions().setExact(true))
-	                .click();
-
-	        System.out.println(
-	                "Employment Verification Popup Displayed");
-
-	    } else {
-
-	        Locator activeResume =
-	                childPage.getByText(
-	                        "Active",
-	                        new Page.GetByTextOptions().setExact(true));
-
-	        activeResume.waitFor();
-
-	        activeResume.scrollIntoViewIfNeeded();
-
-	        activeResume.click();
-
-	        childPage.waitForLoadState(LoadState.NETWORKIDLE);
-
-	        Locator similarJobs =
-	                childPage.getByText(
-	                        ViewSimilarJobsButton,
-	                        new Page.GetByTextOptions().setExact(true));
-
-	        similarJobs.waitFor();
-
-	        System.out.println(
-	                "Job Applied Successfully");
-	    }
 	}
-
-}
-
 

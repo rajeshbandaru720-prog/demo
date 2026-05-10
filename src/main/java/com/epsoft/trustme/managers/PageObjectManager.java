@@ -5,7 +5,6 @@ import com.epsoft.trustme.pages.JobPage;
 import com.epsoft.trustme.pages.LandingPage;
 import com.epsoft.trustme.pages.LoginPage;
 import com.microsoft.playwright.Page;
-import com.epsoft.trustme.pages.ResumeBuilderPage;
 
 public class PageObjectManager {
 
@@ -13,7 +12,6 @@ public class PageObjectManager {
     private LandingPage landingPage;
     private LoginPage loginPage;
     private DashBoardPage dashBoardPage;
-    private ResumeBuilderPage resumeBuilderPage;
     private JobPage jobPage;
 
     public PageObjectManager(Page page) {
@@ -38,16 +36,11 @@ public class PageObjectManager {
     			:dashBoardPage;
 		
 	}
-    
-    public ResumeBuilderPage getResumeBuilderPage() {
-        return (resumeBuilderPage == null)
-                ? resumeBuilderPage = new ResumeBuilderPage(page)
-                : resumeBuilderPage;
-    }
     public JobPage getJobPage() {
     	return (jobPage == null)
     			? jobPage = new JobPage(page)
     			:jobPage;
 		
 	}
+    
 }

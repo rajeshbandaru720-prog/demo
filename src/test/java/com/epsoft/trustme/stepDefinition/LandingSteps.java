@@ -21,12 +21,12 @@ public class LandingSteps {
 	public void user_is_on_landing_page() {
 		landingPage.navigateToLandingPage();
 	}
-	@And("Click on Login button from Landing Page")
+	@Then("Click on Login button from Landing Page")
 	public void user_click_on_login_from_landing_page() {
 		
 		landingPage.clickOnLoginButton();
 	}
-	@Then("Validate the Url")
+	@And("Validate the Url")
 	public void validate_the_url() {
 		landingPage.validateCurrentUrl();
 		landingPage.assertAll();

@@ -1,10 +1,14 @@
-Feature: profiler Flow JobSekker
+Feature: user Login flow
 
 
+Background:
 
+  When user is on landing page
+  Then Validate the Url
 @smoke
 Scenario: TC_001 Login and open User Profile
-Then User enter username
-And User Enter password
-And User Click on Login Button
-And User Open Profile Page
+ 
+  Given User enter username
+  When User Enter password
+  Then User Click on Login Button
+  And user Open Profile Page

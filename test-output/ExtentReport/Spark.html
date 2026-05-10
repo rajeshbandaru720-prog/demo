@@ -35,7 +35,7 @@
 <a href="#"><span class="badge badge-primary">End 2 End Test Execution - JobSeeker</span></a>
 </li>
 <li class="m-r-10">
-<a href="#"><span class="badge badge-primary">May 8, 2026 06:58:28 am</span></a>
+<a href="#"><span class="badge badge-primary">May 7, 2026 08:53:18 pm</span></a>
 </li>
 </ul>
 </div>
@@ -57,11 +57,6 @@
 <span class="ico"><i class="fa fa-tag"></i></span>
 </a>
 </li>
-<li class="nav-item dropdown" onclick="toggleView('exception-view')">
-<a id="nav-exception" class="dropdown-toggle" href="#">
-<span class="ico"><i class="fa fa-bug"></i></span>
-</a>
-</li>
 <li class="nav-item dropdown" onclick="toggleView('author-view')">
 <a id="nav-author" class="dropdown-toggle" href="#">
 <span class="ico"><i class="fa fa-user"></i></span>
@@ -81,25 +76,25 @@
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0">Started</p>
-<h3>May 8, 2026 06:58:28 am</h3>
+<h3>May 7, 2026 08:53:18 pm</h3>
 </div></div>
 </div>
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0">Ended</p>
-<h3>May 8, 2026 06:59:41 am</h3>
+<h3>May 7, 2026 08:53:52 pm</h3>
 </div></div>
 </div>
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0 text-pass">Features Passed</p>
-<h3>0</h3>
+<h3>1</h3>
 </div></div>
 </div>
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0 text-fail">Features Failed</p>
-<h3>1</h3>
+<h3>0</h3>
 </div></div>
 </div>
 </div>
@@ -115,12 +110,12 @@
 </div>
 </div>
 <div class="card-footer">
-<div><small data-tooltip='0%'>
-<b>0</b> features passed
+<div><small data-tooltip='100%'>
+<b>1</b> features passed
 </small>
 </div>
 <div>
-<small data-tooltip='100%'><b>1</b> features failed,
+<small data-tooltip='0%'><b>0</b> features failed,
 <b>0</b> skipped, <b data-tooltip='0%'>0</b> others
 </small>
 </div>
@@ -138,9 +133,9 @@
 </div>
 </div>
 <div class="card-footer">
-<div><small data-tooltip='0%'><b>0</b> scenarios passed</small></div>
+<div><small data-tooltip='100%'><b>1</b> scenarios passed</small></div>
 <div>
-<small data-tooltip='100%'><b>1</b> scenarios failed,
+<small data-tooltip='0%'><b>0</b> scenarios failed,
 <b>0</b> skipped, <b data-tooltip='%'>0</b> others
 </small>
 </div>
@@ -158,9 +153,9 @@
 </div>
 </div>
 <div class="card-footer">
-<div><small data-tooltip='81%'><b>9</b> steps passed</small></div>
+<div><small data-tooltip='100%'><b>11</b> steps passed</small></div>
 <div>
-<small data-tooltip='18%'><b>2</b> steps failed,
+<small data-tooltip='0%'><b>0</b> steps failed,
 <b>0</b> skipped, <b data-tooltip='%'>0</b> others
 </small>
 </div>
@@ -177,7 +172,7 @@
 </div></div>
 <script>
 var timeline = {
-"Jobs module":71.545
+"Jobs module":33.17
 };
 </script>
 <div class="row">
@@ -205,12 +200,12 @@ var timeline = {
 <div class="card-body pb-0 pt-0"><table class="table table-sm table-bordered">
 <thead><tr class="bg-gray"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Others</th><th>Passed %</th></tr></thead><tbody>
 <tr>
-<td>@smokee</td>
-<td>0</td>
+<td>@jobs</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0%</td>
+<td>0</td>
+<td>100%</td>
 </tr>
 </tbody>
 </table></div>
@@ -273,19 +268,19 @@ var timeline = {
 <script>
 var statusGroup = {
 parentCount: 5,
-passParent: 0,
-failParent: 1,
+passParent: 1,
+failParent: 0,
 warningParent: 0,
 skipParent: 0,
 childCount: 5,
-passChild: 0,
-failChild: 1,
+passChild: 1,
+failChild: 0,
 warningChild: 0,
 skipChild: 0,
 infoChild: 0,
 grandChildCount: 5,
-passGrandChild: 9,
-failGrandChild: 2,
+passGrandChild: 11,
+failGrandChild: 0,
 warningGrandChild: 0,
 skipGrandChild: 0,
 infoGrandChild: 0,
@@ -301,7 +296,7 @@ eventsCount: 5,
 <li class="dropdown">
 <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-exclamation-circle"></i></a>
 <ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
-<a class="dropdown-item" status="fail" href="#"><span>Fail</span><span class="status danger"></span></a>
+<a class="dropdown-item" status="pass" href="#"><span>Pass</span><span class="status success"></span></a>
 <div class="dropdown-divider"></div>
 <a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
 </ul>
@@ -315,7 +310,7 @@ eventsCount: 5,
 <li class="dropdown">
 <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-tag"></i></a>
 <ul id="tag-toggle" class="dropdown-menu dropdown-md p-v-0">
-<a class="dropdown-item" href="#">@smokee</a>
+<a class="dropdown-item" href="#">@jobs</a>
 </ul>
 </li>
 <li class="dropdown">
@@ -327,25 +322,25 @@ eventsCount: 5,
 </ul>
 </div>    <div class="test-list-wrapper scrollable">
       <ul class="test-list-item">
-        <li class="test-item"  status="fail" test-id="1"
+        <li class="test-item"  status="pass" test-id="1"
           author=""
           tag=""
           device="">
           <div class="test-detail">
             <p class="name">Jobs module</p>
             <p class="text-sm">
-              <span>6:58:29 am</span> / <span>00:01:11:545</span>
-              <span class="badge fail-bg log float-right">Fail</span>
+              <span>8:53:19 pm</span> / <span>00:00:33:170</span>
+              <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
           <div class="test-contents d-none">
 <div class="detail-head">
 <div class="p-v-10">
 <div class="info">
-<h5 class="test-status text-fail">Jobs module</h5>
-<span class='badge badge-success'>05.08.2026 6:58:29 am</span>
-<span class='badge badge-danger'>05.08.2026 6:59:41 am</span>
-<span class='badge badge-default'>00:01:11:545</span>
+<h5 class="test-status text-pass">Jobs module</h5>
+<span class='badge badge-success'>05.07.2026 8:53:19 pm</span>
+<span class='badge badge-danger'>05.07.2026 8:53:52 pm</span>
+<span class='badge badge-default'>00:00:33:170</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -358,17 +353,14 @@ eventsCount: 5,
   <div class="card">
     <div class="card-header" role="tab">
       <div class="card-title">
-        <div class="node" id="2"><span class="badge log fail-bg mr-2">Fail</span>TC_008 User apply the job</div>
-          <div class="status-avatar float-right mr-4">
-            <i class="fa fa-paperclip"></i>
-          </div>
+        <div class="node" id="2"><span class="badge log pass-bg mr-2">Pass</span>TC_002 Login and open  Profile</div>
       </div>
     </div>
-        <div class="">
+        <div class="collapse">
           <div class="card-body">
               <div class="step pass-bg" title="BEFORE">
                 <span>com.epsoft.trustme.hooks.Hooks.setUp(io.cucumber.java.Scenario)</span>
-      <div>Starting Scenario: TC_008 User apply the job
+      <div>Starting Scenario: TC_002 Login and open  Profile
       </div>
       <div>
       </div>
@@ -408,87 +400,19 @@ eventsCount: 5,
       <div>
       </div>
               </div>
-              <div class="step fail-bg" title="com.epsoft.trustme.stepDefinition.JobSteps.apply_Job()">
-                <span>And user apply the job</span>
-      <div>
-        <textarea disabled class="code-block">com.microsoft.playwright.TimeoutError: Error {
-  message='Timeout 30000ms exceeded.
-  name='TimeoutError
-  stack='TimeoutError: Timeout 30000ms exceeded.
-    at ProgressController.run (C:\Users\RAJESH~1.BAN\AppData\Local\Temp\playwright-java-15984677317942980643\package\lib\server\progress.js:86:28)
-    at FrameDispatcher._runCommand (C:\Users\RAJESH~1.BAN\AppData\Local\Temp\playwright-java-15984677317942980643\package\lib\server\dispatchers\dispatcher.js:91:31)
-    at DispatcherConnection.dispatch (C:\Users\RAJESH~1.BAN\AppData\Local\Temp\playwright-java-15984677317942980643\package\lib\server\dispatchers\dispatcher.js:325:39)
-}
-Call log:
--   - waiting for getByText("View Similar Jobs", new Page.GetByTextOptions().setExact(true)) to be visible
-
-	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
-	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:138)
-	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:131)
-	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:124)
-	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:998)
-	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:646)
-	at com.microsoft.playwright.Locator.waitFor(Locator.java:5477)
-	at com.epsoft.trustme.pages.JobPage.apply_Job(JobPage.java:354)
-	at com.epsoft.trustme.stepDefinition.JobSteps.apply_Job(JobSteps.java:75)
-	at ✽.user apply the job(file:///C:/Users/rajesh.bandaru/Downloads/rajesh/sprint-34/tl-automation/src/test/resources/featureFiles/Jobs.feature:79)
-Caused by: com.microsoft.playwright.TimeoutError: Error {
-  message='Timeout 30000ms exceeded.
-  name='TimeoutError
-  stack='TimeoutError: Timeout 30000ms exceeded.
-    at ProgressController.run (C:\Users\RAJESH~1.BAN\AppData\Local\Temp\playwright-java-15984677317942980643\package\lib\server\progress.js:86:28)
-    at FrameDispatcher._runCommand (C:\Users\RAJESH~1.BAN\AppData\Local\Temp\playwright-java-15984677317942980643\package\lib\server\dispatchers\dispatcher.js:91:31)
-    at DispatcherConnection.dispatch (C:\Users\RAJESH~1.BAN\AppData\Local\Temp\playwright-java-15984677317942980643\package\lib\server\dispatchers\dispatcher.js:325:39)
-}
-Call log:
--   - waiting for getByText("View Similar Jobs", new Page.GetByTextOptions().setExact(true)) to be visible
-
-	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:257)
-	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:214)
-	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:136)
-	... 8 more
-</textarea>
-      
-      </div>
-              </div>
-              <div class="step pass-bg" title="AFTER_STEP">
-                <span>com.epsoft.trustme.hooks.Hooks.takeScreenshot(io.cucumber.java.Scenario)</span>
-      <div>TC_008 User apply the job
-          <div class="row mb-3"><div class="col-md-3">
-    
-
-<img data-featherlight='./Screenshots/embedded1.png' src="./Screenshots/embedded1.png">
-  
-    
-
-    </div></div>
-</div>
+              <div class="step pass-bg" title="com.epsoft.trustme.stepDefinition.JobSteps.save_job()">
+                <span>And user Save job</span>
       <div>
       </div>
               </div>
-              <div class="step fail-bg" title="AFTER">
+              <div class="step pass-bg" title="com.epsoft.trustme.stepDefinition.JobSteps.share_job()">
+                <span>And user share job</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="AFTER">
                 <span>com.epsoft.trustme.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</span>
-      <div>TC_008 User apply the job
-          <div class="row mb-3"><div class="col-md-3">
-    
-
-<img data-featherlight='./Screenshots/embedded2.png' src="./Screenshots/embedded2.png">
-  
-    
-
-    </div></div>
-</div>
-      <div>Screenshot
-          <div class="row mb-3"><div class="col-md-3">
-    
-
-<img data-featherlight='test-output/ExtentReport/Screenshots/TC_008_User_apply_the_job.png' src="test-output/ExtentReport/Screenshots/TC_008_User_apply_the_job.png">
-  
-    
-
-    </div></div>
-</div>
-      <div>Test FAILED: TC_008 User apply the job
+      <div>Test PASSED: TC_002 Login and open  Profile
       </div>
       <div>
       </div>
@@ -519,15 +443,15 @@ Call log:
 <li class="test-item">
 <div class="test-detail">
 <span class="meta">
-<span class='badge log badge-danger'>1</span>
+<span class='badge log pass-bg'>1</span>
 </span>
-<p class="name">@smokee</p>
+<p class="name">@jobs</p>
 <p class="duration text-sm">1 tests</p>
 </div>
 <div class="test-contents d-none">
 <div class="info">
-<h4>@smokee</h4>
-<span status="fail" class='badge log badge-danger'>1 failed</span>
+<h4>@jobs</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
 </div>
 <table class='table table-sm mt-4'>
 <thead>
@@ -538,65 +462,13 @@ Call log:
 </tr>
 </thead>
 <tbody>
-<tr class="tag-test-status" status="fail">
-<td><span class="badge log fail-bg">Fail</span></td>
-<td>06:58:29 am</td>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>20:53:19 pm</td>
 <td>
-<a href="#" class="linked" test-id='1' id='2'>TC_008 User apply the job</a>
+<a href="#" class="linked" test-id='1' id='2'>TC_002 Login and open Profile</a>
 <div class="">
-<span class="badge badge-default">Jobs module.TC_008 User apply the job</span>
-</div>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</li>
-</ul>
-</div>
-</div>
-<div class="test-content scrollable">
-<div class="test-content-detail">
-<div class="detail-body"></div>
-</div>
-</div>
-</div><div class="test-wrapper row view exception-view attributes-view">
-<div class="test-list">
-<div class="test-list-tools">
-<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Exception</span></a></li></ul>
-<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">1</span></a></li></ul>
-</div>
-<div class="test-list-wrapper scrollable">
-<ul class="test-list-item">
-<li class="test-item">
-<div class="test-detail">
-<span class="meta">
-<span class='badge log badge-danger'>1</span>
-</span>
-<p class="name">com.microsoft.playwright.TimeoutError</p>
-<p class="duration text-sm">1 tests</p>
-</div>
-<div class="test-contents d-none">
-<div class="info">
-<h4>com.microsoft.playwright.TimeoutError</h4>
-<span status="fail" class='badge log badge-danger'>1 failed</span>
-</div>
-<table class='table table-sm mt-4'>
-<thead>
-<tr>
-<th class="status-col">Status</th>
-<th class="timestamp-col">Timestamp</th>
-<th>TestName</th>
-</tr>
-</thead>
-<tbody>
-<tr class="tag-test-status" status="fail">
-<td><span class="badge log fail-bg">Fail</span></td>
-<td>06:58:59 am</td>
-<td>
-<a href="#" class="linked" test-id='1' id='18'>And user apply the job</a>
-<div class="">
-<span class="badge badge-default">Jobs module.TC_008 User apply the job.And user apply the job</span>
+<span class="badge badge-default">Jobs module.TC_002 Login and open Profile</span>
 </div>
 </td>
 </tr>
@@ -644,11 +516,11 @@ Call log:
 <tbody>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>06:58:29 am</td>
+<td>20:53:19 pm</td>
 <td>
 <a href="#" class="linked" test-id='1' id='3'>com.epsoft.trustme.hooks.Hooks.setUp(io.cucumber.java.Scenario)</a>
 <div class="">
-<span class="badge badge-default">Jobs module.TC_008 User apply the job.com.epsoft.trustme.hooks.Hooks.setUp(io.cucumber.java.Scenario)</span>
+<span class="badge badge-default">Jobs module.TC_002 Login and open Profile.com.epsoft.trustme.hooks.Hooks.setUp(io.cucumber.java.Scenario)</span>
 </div>
 </td>
 </tr>
@@ -696,11 +568,11 @@ Call log:
 <tbody>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>06:58:29 am</td>
+<td>20:53:19 pm</td>
 <td>
 <a href="#" class="linked" test-id='1' id='3'>com.epsoft.trustme.hooks.Hooks.setUp(io.cucumber.java.Scenario)</a>
 <div class="">
-<span class="badge badge-default">Jobs module.TC_008 User apply the job.com.epsoft.trustme.hooks.Hooks.setUp(io.cucumber.java.Scenario)</span>
+<span class="badge badge-default">Jobs module.TC_002 Login and open Profile.com.epsoft.trustme.hooks.Hooks.setUp(io.cucumber.java.Scenario)</span>
 </div>
 </td>
 </tr>

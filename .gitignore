@@ -38,3 +38,6 @@ logs/
 ### Allure ###
 allure-results/
 allure-report/
+
+# Excel test data — managed on SharePoint, not in Git
+src/test/resources/ExcelTestData/TestData.xlsx
