@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="1" total="4" passed="3" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-10-10T16:03:26 GMT+05:30" name="Playwright Positive Suite" finished-at="2025-10-10T16:03:32 GMT+05:30" duration-ms="6332">
+    <groups>
+      <group name="positive">
+        <method signature="ProfilePageTest.addExperienceTest()[pri:1, instance:com.epsoft.tubeladder.tests.ProfilePageTest@782859e]" name="addExperienceTest" class="com.epsoft.tubeladder.tests.ProfilePageTest"/>
+        <method signature="ProfilePageTest.addSkillTest()[pri:2, instance:com.epsoft.tubeladder.tests.ProfilePageTest@782859e]" name="addSkillTest" class="com.epsoft.tubeladder.tests.ProfilePageTest"/>
+        <method signature="ProfilePageTest.deleteSkillTest()[pri:3, instance:com.epsoft.tubeladder.tests.ProfilePageTest@782859e]" name="deleteSkillTest" class="com.epsoft.tubeladder.tests.ProfilePageTest"/>
+      </group> <!-- positive -->
+    </groups>
+    <test started-at="2025-10-10T16:03:26 GMT+05:30" name="Positive Tests" finished-at="2025-10-10T16:03:32 GMT+05:30" duration-ms="6332">
+      <class name="com.epsoft.tubeladder.tests.ProfilePageTest">
+        <test-method is-config="true" signature="init()[pri:0, instance:com.epsoft.tubeladder.tests.ProfilePageTest@782859e]" started-at="2025-10-10T16:03:26 GMT+05:30" name="init" finished-at="2025-10-10T16:03:26 GMT+05:30" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- init -->
+        <test-method signature="addExperienceTest()[pri:1, instance:com.epsoft.tubeladder.tests.ProfilePageTest@782859e]" started-at="2025-10-10T16:03:26 GMT+05:30" name="addExperienceTest" finished-at="2025-10-10T16:03:29 GMT+05:30" duration-ms="3365" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- addExperienceTest -->
+        <test-method signature="addSkillTest()[pri:2, instance:com.epsoft.tubeladder.tests.ProfilePageTest@782859e]" started-at="2025-10-10T16:03:29 GMT+05:30" name="addSkillTest" finished-at="2025-10-10T16:03:31 GMT+05:30" duration-ms="2182" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- addSkillTest -->
+        <test-method signature="deleteSkillTest()[pri:3, instance:com.epsoft.tubeladder.tests.ProfilePageTest@782859e]" started-at="2025-10-10T16:03:31 GMT+05:30" name="deleteSkillTest" finished-at="2025-10-10T16:03:32 GMT+05:30" duration-ms="590" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deleteSkillTest -->
+      </class> <!-- com.epsoft.tubeladder.tests.ProfilePageTest -->
+      <class name="com.epsoft.tubeladder.tests.LoginTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.epsoft.tubeladder.tests.LoginTest@5a5a729f]" started-at="2025-10-10T16:03:16 GMT+05:30" name="setUp" finished-at="2025-10-10T16:03:26 GMT+05:30" duration-ms="9692" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+      </class> <!-- com.epsoft.tubeladder.tests.LoginTest -->
+    </test> <!-- Positive Tests -->
+  </suite> <!-- Playwright Positive Suite -->
+</testng-results>

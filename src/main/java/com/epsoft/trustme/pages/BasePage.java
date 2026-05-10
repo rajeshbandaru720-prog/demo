@@ -1,0 +1,95 @@
+package com.epsoft.trustme.pages;
+
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.WaitForSelectorState;
+import org.testng.asserts.SoftAssert;
+
+public class BasePage {
+
+    protected final Page page;
+    protected SoftAssert softAssert = new SoftAssert();
+    private static final int TIMEOUT = 30000;
+
+    public BasePage(Page page) {
+        this.page = page;
+    }
+
+    private Locator getElement(String locator) {
+        return page.locator(locator);
+    }
+
+    // Click menu items (sidebar navigation)
+    public void click(String locator) {
+        page.getByRole(AriaRole.MENUITEM, new Page.GetByRoleOptions()
+                .setName(locator)).click();
+    }
+    
+    //Click buttonBygetby role
+    public void clickButtonByRole(String locator) {
+    	page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
+                .setName(locator)).click();
+		
+	}
+    
+    //Click By img
+    public void clickButtonByIMG(String Locator) {
+    	page.getByRole(AriaRole.IMG, new Page.
+    			GetByRoleOptions().setName(Locator)).first().click();
+	}
+
+    // Click buttonsByText (Login, Submit, etc.)
+    public void clickButtonByText(String text) {
+        page.getByText(text, new Page.GetByTextOptions().setExact(true)).click();
+    }
+
+    // Click any link
+    public void clickLink(String name) {
+        page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions()
+                .setName(name)).click();
+    }
+
+    public void type(String locator, String value) {
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions()
+                .setName(locator)).fill(value);
+    }
+
+    public String getText(String locator) {
+        Locator element = getElement(locator);
+        element.waitFor(new Locator.WaitForOptions()
+                .setState(WaitForSelectorState.VISIBLE)
+                .setTimeout(TIMEOUT));
+        String text = element.textContent();
+        return text != null ? text.trim() : "";
+    }
+
+    public String getCurrentUrl() {
+        return page.url();
+    }
+
+    public void validateUrlContains(String expectedUrl) {
+        page.waitForURL("**" + expectedUrl + "**");
+        String actualUrl = getCurrentUrl();
+        softAssert.assertTrue(actualUrl.contains(expectedUrl),
+                "URL mismatch. Actual: " + actualUrl);
+    }
+
+    public void softAssertText(String locator, String expectedText) {
+        softAssert.assertEquals(getText(locator), expectedText,
+                "Text mismatch: " + locator);
+    }
+
+    public void softAssertVisible(String locator) {
+        Locator element = getElement(locator);
+        element.waitFor(new Locator.WaitForOptions()
+                .setState(WaitForSelectorState.VISIBLE)
+                .setTimeout(TIMEOUT));
+        softAssert.assertTrue(element.isVisible(),
+                "Element not visible: " + locator);
+    }
+
+    public void assertAll() {
+        softAssert.assertAll();
+    }
+}
