@@ -1,0 +1,10 @@
+<extentreports>
+    <configuration>
+        <theme>DARK</theme>
+        <documentTitle>JobSeeker Automation Report</documentTitle>
+        <reportName>End 2 End Test Execution - JobSeeker</reportName>
+        <timelineEnabled>true</timelineEnabled>
+        <encoding>UTF-8</encoding>
+        <protocol>https</protocol>
+    </configuration>
+</extentreports>
